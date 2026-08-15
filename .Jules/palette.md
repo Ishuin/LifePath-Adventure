@@ -60,3 +60,6 @@
 ## 2024-08-05 - Disabled Link Tactile Feedback
 **Learning:** Touch device users don't get the `cursor: not-allowed` hover state for disabled links, which can result in a "dead click" feeling when tapping them.
 **Action:** Always provide brief visual feedback (e.g. changing badge text to "Not yet!" for 2 seconds) on click for visually disabled `<a>` tags to confirm the interaction on touch devices.
+## 2024-08-15 - Testing Focus Visible State with Playwright
+**Learning:** When verifying `:focus-visible` accessibility enhancements using Playwright, standard mouse clicks via `page.click()` do not trigger `:focus-visible` states in modern browsers, leading to false negatives in visual regression testing.
+**Action:** When writing Playwright tests specifically to verify `:focus-visible` styles, use sequential keyboard navigation via `page.keyboard.press("Tab")` instead of mouse clicks to accurately simulate the user interaction that triggers the state.
