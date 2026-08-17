@@ -60,3 +60,7 @@
 ## 2024-08-05 - Disabled Link Tactile Feedback
 **Learning:** Touch device users don't get the `cursor: not-allowed` hover state for disabled links, which can result in a "dead click" feeling when tapping them.
 **Action:** Always provide brief visual feedback (e.g. changing badge text to "Not yet!" for 2 seconds) on click for visually disabled `<a>` tags to confirm the interaction on touch devices.
+
+## 2024-08-17 - [Restore list semantics after removing list styling and ensure aria-live region atomic readout]
+**Learning:** Applying `list-style: none` to semantic `<ul>` or `<ol>` elements for layout purposes strips native list semantics in Safari/VoiceOver. Additionally, updating a dynamic message in an `aria-live` region does not always read the full phrase unless it's explicitly marked as atomic.
+**Action:** Always restore explicit list semantics by adding `role="list"` directly on the HTML element if applying `list-style: none`. When using `aria-live` regions for dynamic announcements, pair it with `aria-atomic="true"` to ensure screen readers announce the entire updated message completely as a single unit, rather than piecemeal updates.
